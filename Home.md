@@ -1,1 +1,0 @@
-Welcome to the sferes2 wiki!

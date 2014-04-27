@@ -8,7 +8,7 @@ version first because the default version disables assert. Each
 variant mirrors the architecture of the main sferes2 directory.
 
 Sferes2 contains some basic examples in the "examples" directory. For
-instance, let's check "ex\_ea.cpp", a basic single-objective
+instance, let's check "ex_ea.cpp", a basic single-objective
 optimization of parameters. To launch the debug version, you should run:
 
 #+BEGIN_SRC shell
@@ -32,11 +32,11 @@ build/default/examples/ex_ea
 
 
 Running one of those commands should create a directory named using
-the schema hostame\_pid-year-month-day\_hours:min:seconds. In this
+the schema hostame_pid-year-month-day_hours:min:seconds. In this
 directory there are:
 - a file called "bestfit.dat", which contains, for each generation, the
   value of the best fitness;
-- many files calles gen\_xxx where xxx is a number.
+- many files calles gen_xxx where xxx is a number.
 These files are XML files which store the best candidates
 solutions for each generation (xxx is the generation number). For
 instance:
@@ -84,10 +84,10 @@ instance:
 This XML file mirrors the statistics used in this experiment (more
 about this in the next sections). At this point of this overview, you
 can check:
-- the \_data subtree which lists the values of the "optimal" parameters
+- the _data subtree which lists the values of the "optimal" parameters
   (the result of the experiment);
-- the \_fit subtree which shows the fitness value of this "optimal" individual;
-- the \_mean value which corresponds to the mean fitness in the population
+- the _fit subtree which shows the fitness value of this "optimal" individual;
+- the _mean value which corresponds to the mean fitness in the population
   (another statistics);
 
 * Loading a result file
@@ -99,7 +99,7 @@ directory :
 #+BEGIN_SRC shell
 ../build/default/examples/ex_ea --load gen_1000 -o output_file -n number
 #+END_SRC
-- output\_file is a text file which, most of the time (depending on the
+- output_file is a text file which, most of the time (depending on the
   genotype and phenotype used), describes the best individual (or the
   Pareto-optimal set in multiobjective optimization); in this
   example, it contains the value of the parameters for the best
@@ -271,8 +271,8 @@ struct Params
 *** Fitness function
 Last, it's time to write the fitness function. It's a special class
 with an "eval()" function which derives from fit::Fitness. It has to
-fill this->\_value in single-objective optimization and
-this->\_objs in multiobjective optimization. In this example, we want
+fill this->_value in single-objective optimization and
+this->_objs in multiobjective optimization. In this example, we want
 to maximize -\sum_i p_i^4, where p is the individual's phenotype.
 #+BEGIN_SRC c++
 SFERES_FITNESS(FitTest, sferes::fit::Fitness)

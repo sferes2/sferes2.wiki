@@ -1,2 +1,2 @@
-- [[Reference documentation]]
+- [[Reference manual]]
 - [[FAQ]] (TODO)

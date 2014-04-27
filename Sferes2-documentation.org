@@ -1,2 +1,5 @@
+- [[Compilation]]
 - [[Reference manual]]
+- [[Tutorial1][Basic tutorial (single-objective optimization)]]
 - [[FAQ]] (TODO)
+

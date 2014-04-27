@@ -1,12 +1,3 @@
-#+TITLE: Sferes2 -- compilation
-#+AUTHOR: Jean-Baptiste Mouret
-#+EMAIL: mouret@isir.fr
-#+LANGUAGE:  en
-#+STYLE:    <link rel="stylesheet" type="text/css" href="../css/stylesheet.css" />
-
-[[file:sferes2.org][{back to main page}]]
-
-
 * Dependencies
 We list here the Ubuntu package names:
 - [required] libboost-dev >= 1.35 (including test, serialization, graph,
@@ -16,7 +7,7 @@ We list here the Ubuntu package names:
 - [required] libboost-program-options-dev >= 1.35
 - [required] libboost-graph-parallel-dev >= 1.35
 - [required] python >= 2.4;
-- [required] g++ >= 4.2 (this should work with icc too);
+- [required] g++ >= 4.2 (this should work with icc and clang too);
 - [optional but highly recommended] libtbb-dev; see
   [[http://www.threadingbuildingblocks.org/]]
 - [optional but recommended] libeigen2-dev >= 2.06; see
@@ -28,7 +19,6 @@ We list here the Ubuntu package names:
 - [optional] OpenMPI or another MPI implementation (tested with IBM
   MPI and OpenMPI)
 - [optional] libgoogle-perftools-dev.
-
 
 * Compilation
 ** Simple compilation

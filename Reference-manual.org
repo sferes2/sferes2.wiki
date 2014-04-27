@@ -30,7 +30,7 @@ template <class Derived> struct Base
     }
 };
  
-struct Derived : Base<Derived>
+struct Derived : public Base<Derived>
 {
     void implementation() { std::cout<<"impl"<<std::endl; }
 };
@@ -38,7 +38,7 @@ struct Derived : Base<Derived>
 
 This code mimics a virtual call of an abstract method: in the abstract
 class (Base), a generic algorithm can use methods which are only
-defined in the derived classes. Extending this pattern to draw a full
+defined in the derived classes. Extending this pattern for a full
 hierarchy of classes requires more work; sferes2 relies on the method
 described in the following paper:
 

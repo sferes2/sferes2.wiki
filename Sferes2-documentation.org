@@ -1,0 +1,3 @@
+* Sferes 2 documentation
+- [[Reference]]
+- [[FAQ]] (TODO)

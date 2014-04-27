@@ -1,6 +1,0 @@
-* Sferes 2 documentation
-
-- FAQ
-- reference
-- tutorial 1
-

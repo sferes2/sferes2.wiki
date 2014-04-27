@@ -73,7 +73,7 @@ resulting in an executable optimized for the specific parameters.
 # <<macros>>
 To simplify the writing of "static virtual functions" and the
 definition of static parameters, sferes2 provides several macros which
-are defined in [[file:https://github.com/jbmouret/sferes2/sferes/stc.hpp][stc.hpp]].
+are defined in [[https://github.com/jbmouret/sferes2/blob/master/sferes/stc.hpp][stc.hpp]].
 
 **** Classes
 - SFERES_CLASS(Name): defines the base class Name ; this class uses

@@ -30,7 +30,7 @@ To install MPI support with brew:
 
 #+BEGIN_SRC shell
 brew -v install  boost --with-mpi --without-single
-#END_SRC
+#+END_SRC
 
 * Compilation
 ** Simple compilation

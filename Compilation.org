@@ -1,4 +1,5 @@
 * Dependencies
+** Ubuntu / Debian
 We list here the Ubuntu package names:
 - [required] libboost-dev >= 1.35 (including test, serialization, graph,
   program_options, filesystem); see [[http://www.boost.org]];
@@ -20,9 +21,15 @@ We list here the Ubuntu package names:
   MPI and OpenMPI)
 - [optional] libgoogle-perftools-dev.
 
-To install MPI support with brew: 
-brew -v install  boost --with-mpi --without-single
+#+BEGIN_SRC shell
+sudo apt-get install libboost-dev libboost-test-dev libboost-filesystem-dev libboost-program-options-dev libboost-graph-parallel-dev python g++ libtbb-dev libeigen2-dev python-simplejson libgoogle-perftools-dev
+#END_SRC
 
+* OSX (brew)
+To install MPI support with brew: 
+#+BEGIN_SRC shell
+brew -v install  boost --with-mpi --without-single
+#END_SRC
 
 * Compilation
 ** Simple compilation

@@ -20,6 +20,10 @@ We list here the Ubuntu package names:
   MPI and OpenMPI)
 - [optional] libgoogle-perftools-dev.
 
+To install MPI support with brew: 
+brew -v install  boost --with-mpi --without-single
+
+
 * Compilation
 ** Simple compilation
 Assuming that everything has been properly installed you should be

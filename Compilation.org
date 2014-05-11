@@ -93,7 +93,7 @@ nn2
 You should then recompile sferes with the updated file :
 
 #+BEGIN_SRC shell
-``./waf build``
+./waf build
 #+END_SRC
 
 This should generate test files in the build/default/modules/nn2 and build/default/modules/cartpole
@@ -101,7 +101,7 @@ This should generate test files in the build/default/modules/nn2 and build/defau
 You can then run the tests by using waf check:
 
 #+BEGIN_SRC shell
-``./waf check``
+./waf check
 #+END_SRC
 
 *WARNING* Some tests, namely test_esn and test_hyper_nn may not work out of the box. But unless you use these specific modules, they should not impact the rest of the code.

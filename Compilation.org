@@ -11,7 +11,7 @@ We list here the Ubuntu package names:
 - [required] g++ >= 4.2 (this should work with icc and clang too);
 - [optional but highly recommended] libtbb-dev; see
   [[http://www.threadingbuildingblocks.org/]]
-- [optional but recommended] libeigen2-dev >= 2.06; see
+- [optional but recommended] libeigen3-dev ; see
   http://eigen.tuxfamily.org/
 - [optional but recommended] python-simplejson;
 - [optional] libboost-mpi-dev , if you need the optional MPI support (Warning: the

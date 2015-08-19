@@ -411,6 +411,7 @@ typedef sferes::ea::Nsga2<phen_t, eval_t, stat_t, modifier_t, Params> ea_t;
   sferes2, a 1-sized _objs vector in the fitness can be employed (don't
   use _value).
 *** EpsMOEA
+- *Status:* working but no user (we might remove it in the future because it is hard to trust the current implementation when nobody uses it).
 - *File:* [[https://github.com/jbmouret/sferes2/tree/master/sferes/ea/eps_moea.hpp][sferes/ea/eps_moea.hpp]]
 - *Unit test:* [[https://github.com/jbmouret/sferes2/tree/master/tests/ea/eps_moea.cpp][tests/ea/eps_moea.cpp]]
 - *Typical typename:*: 

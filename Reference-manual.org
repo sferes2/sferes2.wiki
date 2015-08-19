@@ -118,7 +118,7 @@ Example:
   {
     struct test
     {
-      static const float x = 0.1f;
+      SFERES_CONST float x = 0.1f;
     };
   };
   // to instantiate Y and Z (X is abstract):
@@ -133,19 +133,19 @@ Example:
   }
 #+END_SRC
 **** Parameter handling
-The basic parameter format employs static const members in nested
+The basic parameter format employs SFERES_CONST members in nested
 structures. For instance:
 #+BEGIN_SRC c++
   struct Param
   {
     struct pop
     {
-      static const size_t size = 100;
-      static const float x = 0.2f;
+      SFERES_CONST size_t size = 100;
+      SFERES_CONST float x = 0.2f;
     };
   };
 #+END_SRC
-However, c++ does not allow to define static const string or arrays in
+However, c++ does not allow to define SFERES_CONST string or arrays in
 these structures. To solve this problem, sferes2 provides two macros:
 - SFERES_ARRAY(type, name, val1, val2, ...)
 - SFERES_STRING(name, "string")
@@ -354,11 +354,11 @@ Example:
 optimization algorithms minimize the cost function).
 *** Shared parameters
 All evolutionary algorithms (EA) use the following parameters:
-- static const size_t Params::pop::size = population size
-- static const float Params::pop::initial_aleat = during the random generation,
+- SFERES_CONST size_t Params::pop::size = population size
+- SFERES_CONST float Params::pop::initial_aleat = during the random generation,
   Params::pop::initial_aleat \times Params::pop::size individuals are
   generated and only the Params::pop::size best ones are kept
-- static const int Params::pop::dump_period: the period between each write of results, examples:
+- SFERES_CONST int Params::pop::dump_period: the period between each write of results, examples:
   - 1: statistics are written at each generation (gen_0, gen_1, gen_2, ...)
   - -1: statistics are never written (useful for unit tests)
   - 10: statistics are written each 10 generations (gen_0, gen_10, ...)
@@ -385,9 +385,9 @@ typedef sferes::ea::RankSimple<phen_t, eval_t, stat_t, modifier_t, Params> ea_t;
   - i = index of the selected individual
 
 - parameters:
- - static const float Params::pop::coeff = a internal parameter (see the previous
+ - SFERES_CONST float Params::pop::coeff = a internal parameter (see the previous
    formula) ; typical value : 1.1
- - static const float Params::pop::keep_rate = proportion of individuals kept from a
+ - SFERES_CONST float Params::pop::keep_rate = proportion of individuals kept from a
    generation to the next one ; typical value : 0.2 to 0.6
 
 *** Nsga2
@@ -429,7 +429,7 @@ typedef sferes::ea::EpsMOEA<phen_t, eval_t, stat_t, modifier_t, Params> ea_t
    for each objective. There should be as many values as objectives.
  - SFERES_ARRAY(float, min_fit, 0.0f, 0.0f) = minimum value of
    fitness for each objective.There should as many values as objectives
- - static const size_t grain = \varepsilon-MOEA is a
+ - SFERES_CONST size_t grain = \varepsilon-MOEA is a
    steady-state algorithm which adds individuals one by one. A basic
    implementation would prevent the parallelization of individuals'
    evaluation. The parameter grain allows to generate and evaluate
@@ -557,10 +557,10 @@ SFERES_EA(MyEA, Ea)
   BitString<>::data(i)
 - *Template parameter:* the number of bitstrings
 - *Parameters (struct bit_string):*
- - static const size_t nb_bits -> number of bits for each bitstring
- - static const float mutation_rate -> the mutation rate for a
+ - SFERES_CONST size_t nb_bits -> number of bits for each bitstring
+ - SFERES_CONST float mutation_rate -> the mutation rate for a
    bitstring (the bitstring i is mutated if a random real is belows mutation_rate)
- - static const float mutation_rate_bit -> the mutation rate /for each
+ - SFERES_CONST float mutation_rate_bit -> the mutation rate /for each
    bit/. In pseudo-code, here is the mutation procedure:
 #+BEGIN_SRC c++
  foreach(bitstring b in genotype)
@@ -575,9 +575,9 @@ struct Params
 {
   struct bit_string
   {
-    static const size_t nb_bits = 8;
-    static const float mutate_rate = 0.1f;
-    static const float mutate_rate_bit = 0.1f;    
+    SFERES_CONST size_t nb_bits = 8;
+    SFERES_CONST float mutate_rate = 0.1f;
+    SFERES_CONST float mutate_rate_bit = 0.1f;    
   };
 };
 #+END_SRC
@@ -611,21 +611,21 @@ typedef BitString<10, Params> gen_t;
 - *Parameters:*
  - Any variant:
     - (mutation_t and cross_over_t are defined in the namespace sferes::gen::evo_float)
-    - static const mutation_t mutation_type: polynomial, gaussian or uniform;
-    - static const cross_over_t cross_over_type -> sbx or recombination;
-    - static const float mutation_rate -> the rate of mutation of one
+    - SFERES_CONST mutation_t mutation_type: polynomial, gaussian or uniform;
+    - SFERES_CONST cross_over_t cross_over_type -> sbx or recombination;
+    - SFERES_CONST float mutation_rate -> the rate of mutation of one
      member of the vector
-    - static const float cross_rate -> the rate of cross-over (if no
+    - SFERES_CONST float cross_rate -> the rate of cross-over (if no
      cross-over is applied, parents are copied to children)
  - polynomial mutation:
-  -  static const float eta_m -> \eta_m is a parameter which controls
+  -  SFERES_CONST float eta_m -> \eta_m is a parameter which controls
     the polynomial distribution. See Deb's paper or book.
  - gaussian mutation:
-  - static const float sigma -> the standard deviation of the gaussian
+  - SFERES_CONST float sigma -> the standard deviation of the gaussian
  - uniform mutation:
-  - static const float max -> maximum change of the current value
+  - SFERES_CONST float max -> maximum change of the current value
  - sbx:
-  - static const float eta_c -> see Deb's paper or book.
+  - SFERES_CONST float eta_c -> see Deb's paper or book.
 - *Typical typename:*
 #+BEGIN_SRC c++
 typedef sferes::gen::EvoFloat<10, Params1> gen_t;
@@ -638,12 +638,12 @@ struct Params1
 {
   struct evo_float
   {
-    static const float mutation_rate = 0.1f;
-    static const float cross_rate = 0.1f;
-    static const mutation_t mutation_type = polynomial;
-    static const cross_over_t cross_over_type = sbx;
-    static const float eta_m = 15.0f;
-    static const float eta_c = 15.0f;
+    SFERES_CONST float mutation_rate = 0.1f;
+    SFERES_CONST float cross_rate = 0.1f;
+    SFERES_CONST mutation_t mutation_type = polynomial;
+    SFERES_CONST cross_over_t cross_over_type = sbx;
+    SFERES_CONST float eta_m = 15.0f;
+    SFERES_CONST float eta_c = 15.0f;
   };
 };
 
@@ -651,11 +651,11 @@ struct Params2
 {
   struct evo_float
   {
-    static const float mutation_rate = 0.1f;
-    static const float cross_rate = 0.1f;
-    static const mutation_t mutation_type = gaussian;
-    static const cross_over_t cross_over_type = recombination;
-    static const float sigma = 0.3f;
+    SFERES_CONST float mutation_rate = 0.1f;
+    SFERES_CONST float cross_rate = 0.1f;
+    SFERES_CONST mutation_t mutation_type = gaussian;
+    SFERES_CONST cross_over_t cross_over_type = recombination;
+    SFERES_CONST float sigma = 0.3f;
   };
 };
 
@@ -664,12 +664,12 @@ struct Params3
 {
   struct evo_float
   {
-    static const float mutation_rate = 0.1f;
-    static const float cross_rate = 0.1f;
-    static const mutation_t mutation_type = uniform;
-    static const cross_over_t cross_over_type = sbx;
-    static const float max = 0.3f;
-    static const float eta_c = 15.0f;
+    SFERES_CONST float mutation_rate = 0.1f;
+    SFERES_CONST float cross_rate = 0.1f;
+    SFERES_CONST mutation_t mutation_type = uniform;
+    SFERES_CONST cross_over_t cross_over_type = sbx;
+    SFERES_CONST float max = 0.3f;
+    SFERES_CONST float eta_c = 15.0f;
   };
 };
 

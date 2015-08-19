@@ -363,6 +363,7 @@ All evolutionary algorithms (EA) use the following parameters:
   - -1: statistics are never written (useful for unit tests)
   - 10: statistics are written each 10 generations (gen_0, gen_10, ...)
 *** RankSimple
+- *Status:* Deprecated (we keep it only as an example of an EA). If you need single-objective optimisation, use NSGA-2 with a single objective.
 - *File:* [[https://github.com/jbmouret/sferes2/tree/master/sferes/ea/rank_simple.hpp][sferes/ea/rank_simple.hpp]]
 - *Unit test:* [[https://github.com/jbmouret/sferes2/tree/master/tests/ea/rank_simple.cpp][tests/ea/rank_simple.cpp]]
 - *Typical typename:*: 
@@ -864,7 +865,6 @@ modif::Dummy, which does nothing.
 The misc namespace contains useful small functions for:
 - system access (e.g getpid())
 - random number generation
-
 
 
 

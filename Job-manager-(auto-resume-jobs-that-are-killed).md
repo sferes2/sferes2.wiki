@@ -9,7 +9,8 @@ To use these very useful queues, we need sferes to be able to resume interrupted
 
 
 #### sferes_job_manager.py
-Resuming the right job by hand is a tedious process. To avoid this issue, we provide a script (`scripts/sferes_job_manager.py`) that take cares of everything. The concept is to submit many instances of this script and each time it is run it will look at the state of the experiments and launch what needs to be launched.
+Resuming the right job by hand is a tedious process. To avoid this issue, we provide a script (`scripts/sferes_job_manager.py`) that takes care of everything. The concept is to submit many instances of this script and each time it is activated by the scheduler, it will look at the state of the experiments and launch or resume one the experiment. This means that you should typically queue more instances of this script than the total number of experiments.
+
 
 The script takes a json as an input (see `scripts/sferes_job_manager_ex.json`):
 

@@ -3,7 +3,7 @@ Some clusters provide a "best effort" queue: you can use all the available cores
 #### Resuming
 
 To use these very useful queues, we need sferes to be able to resume interrupted experiments. By default, all sferes binaries should be "resumable" unless SFERES_NO_STATE is defined. Technically, a special statistics class (called State) saves the genotypes of the whole population. 
-- To resume an experiment: your_binary --resume your_gen_file
+- To resume an experiment: `your_binary --resume your_gen_file`
 - Sferes should try to save the last generation before dying, but this may not work if a single generation needs too much time
 - a useful option is `-d`, which allows you to specify where sferes should write the results (typically, you want your binary to write its results in the same directory as the original experiment).
 

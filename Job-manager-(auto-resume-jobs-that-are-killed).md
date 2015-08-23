@@ -31,6 +31,6 @@ Each time this script is run, it will look at the "open experiments" and "adopt"
 
 #### Making your job resumable
 Everything should work "out of the box" except:
-- be careful with your the copy constructors of your genotypes (if they are not properly written, resuming might be buggy)
+- be careful with the copy constructors of your genotypes (if they are not properly written, resuming might be buggy)
 - if you use a custom EA, `your_ea->_set_pop(pop)` will be called. If you only use the basic `this->_pop`, there is no need to do anything. However, if you use a different structure, you should redefine `_set_pop` and add your code.
 

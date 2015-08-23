@@ -1,5 +1,5 @@
 - [[Compilation]]
 - [[Reference manual]]
 - [[Tutorial1][Basic tutorial (single-objective optimization)]]
+- [[Job Manager][Job Manager (auto resume jobs that are killed)]]
 - [[FAQ]] (TODO)
-

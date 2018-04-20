@@ -212,7 +212,7 @@ which is not represented on the diagram.
 On this simplified call graph:
 - ea_t : type of your EA (e.g. ea::Nsga2)
 - eval_t : type of your evaluator (e.g. eval::Parallel)
-- gen_t : type of your phenotype (e.g gen::EvoFloat)
+- gen_t : type of your genotype (e.g gen::EvoFloat)
 - modifier_t : type of your modifier (e.g. modif::Dummy)
 - phen_t : type of your phenotype (e.g. phen::Parameters)
 - stat_t : type of your statistics vector
